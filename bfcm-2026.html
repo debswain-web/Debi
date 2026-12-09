@@ -6,279 +6,413 @@
 <title>Black Friday & Cyber Monday 2026 - eBay SEO Summary</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap');
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'Arial', sans-serif;
-    background: #e8eaed;
-    color: #202124;
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    background: #f0f2f5;
+    color: #111;
     padding: 48px 24px;
-    font-size: 11pt;
-    line-height: 1.6;
   }
 
   .doc {
     background: #fff;
-    max-width: 816px; /* US Letter width at 96dpi */
+    max-width: 860px;
     margin: 0 auto;
-    padding: 96px 96px;
-    min-height: 1056px;
+    padding: 64px 72px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
   }
 
-  /* Title */
-  h1 {
-    font-size: 26pt;
+  /* ── Header ── */
+  .doc-title {
+    font-size: 32px;
     font-weight: 700;
-    color: #000;
-    line-height: 1.2;
+    color: #111;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
     margin-bottom: 6px;
   }
   .doc-meta {
-    font-size: 10pt;
-    color: #5f6368;
-    margin-bottom: 32px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #dadce0;
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f2f5;
+    letter-spacing: 0.3px;
   }
 
-  /* Headings */
-  h2 {
-    font-size: 14pt;
+  /* ── Section headings ── */
+  .section-label {
+    font-size: 11px;
     font-weight: 700;
-    color: #000;
-    margin-top: 32px;
-    margin-bottom: 12px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 16px;
+  }
+  section { margin-bottom: 48px; }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 16px;
   }
   h3 {
-    font-size: 11pt;
+    font-size: 15px;
     font-weight: 700;
-    color: #000;
+    color: #111;
     margin-bottom: 4px;
   }
   p {
-    font-size: 11pt;
-    line-height: 1.6;
-    color: #202124;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #333;
     margin-bottom: 10px;
   }
-  section { margin-bottom: 32px; }
 
-  /* Stat tiles */
+  /* ── Hero combined metrics ── */
+  .hero-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #f0f2f5;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .hero-cell {
+    background: #fff;
+    padding: 28px 24px;
+    text-align: center;
+  }
+  .hero-cell.accent { background: #f7f9ff; }
+  .hero-num {
+    font-size: 42px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .hero-num.green { color: #0d7c3d; }
+  .hero-label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+  }
+
+  /* ── Page delivery tiles ── */
   .tile-row {
     display: flex;
     gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
   .tile {
-    background: #f8f9fa;
-    border: 1px solid #dadce0;
-    border-radius: 4px;
-    padding: 16px 20px;
     flex: 1;
-    min-width: 110px;
+    background: #f7f9ff;
+    border: 1.5px solid #e0e7ff;
+    border-radius: 8px;
+    padding: 20px 18px;
+    text-align: center;
   }
   .tile .num {
-    font-size: 22pt;
-    font-weight: 700;
-    color: #1a0dab;
+    font-size: 36px;
+    font-weight: 800;
+    color: #2a3bbd;
+    letter-spacing: -1px;
     line-height: 1;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
   .tile .label {
-    font-size: 9pt;
-    color: #5f6368;
-    line-height: 1.3;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
   }
 
-  /* Results table */
+  /* ── Results table ── */
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 10.5pt;
-    margin-bottom: 16px;
+    font-size: 14px;
+    margin-bottom: 8px;
   }
-  th {
-    background: #f8f9fa;
+  thead th {
+    background: #f7f9ff;
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 2px solid #e0e7ff;
     text-align: left;
-    padding: 8px 12px;
-    font-weight: 700;
-    color: #202124;
-    border: 1px solid #dadce0;
-    font-size: 10pt;
   }
+  thead th:not(:first-child) { text-align: right; }
   td {
-    padding: 8px 12px;
-    border: 1px solid #dadce0;
-    color: #202124;
+    padding: 13px 16px;
+    border-bottom: 1px solid #f0f2f5;
+    color: #222;
   }
-  .bold { font-weight: 700; }
-  .gmb { color: #137333; font-weight: 700; }
-  tr:nth-child(even) td { background: #f8f9fa; }
-
-  /* Chart cards */
-  .chart-card {
-    border: 1px solid #dadce0;
-    border-radius: 4px;
-    padding: 20px;
-    margin-bottom: 20px;
-    page-break-inside: avoid;
-  }
-  .chart-title {
-    font-size: 12pt;
+  td:not(:first-child) { text-align: right; }
+  tr:last-child td { border-bottom: none; }
+  .col-combined {
+    background: #f7f9ff;
     font-weight: 700;
-    margin-bottom: 2px;
-    color: #000;
+    font-size: 15px;
+    color: #111;
+  }
+  .col-combined.green { color: #0d7c3d; }
+  .metric-label { color: #444; font-size: 13.5px; }
+
+  /* ── Chart cards ── */
+  .chart-card {
+    border: 1.5px solid #eef0f3;
+    border-radius: 8px;
+    padding: 28px 24px 20px;
+    margin-bottom: 24px;
+  }
+  .chart-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .chart-event-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111;
   }
   .chart-dates {
-    font-size: 9.5pt;
-    color: #5f6368;
-    margin-bottom: 14px;
+    font-size: 12px;
+    color: #999;
   }
-  .chart-stat-row {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
+  .chart-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    background: #f7f9ff;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
   }
-  .chart-stat .val {
-    font-size: 17pt;
-    font-weight: 700;
-    color: #1a0dab;
+  .kpi {
+    padding: 16px 12px;
+    text-align: center;
+    border-right: 1px solid #e8edf8;
+  }
+  .kpi:last-child { border-right: none; }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: -0.5px;
     line-height: 1;
+    margin-bottom: 5px;
   }
-  .chart-stat.gmb-stat .val { color: #137333; }
-  .chart-stat .lbl {
-    font-size: 8.5pt;
-    color: #5f6368;
-    margin-top: 2px;
+  .kpi-val.green { color: #0d7c3d; }
+  .kpi-lbl {
+    font-size: 10px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
   }
-  .chart-wrap {
-    position: relative;
-    height: 200px;
-  }
+  .chart-wrap { position: relative; height: 200px; }
   .chart-note {
-    font-size: 8.5pt;
-    color: #80868b;
-    margin-top: 8px;
+    font-size: 11px;
+    color: #bbb;
+    margin-top: 10px;
     font-style: italic;
   }
 
-  /* Learnings */
+  /* ── Learnings ── */
   .learning {
     display: flex;
-    gap: 16px;
-    padding: 14px 0;
-    border-bottom: 1px solid #dadce0;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f2f5;
+    align-items: flex-start;
   }
   .learning:last-child { border-bottom: none; }
   .learning-num {
-    width: 28px;
-    height: 28px;
-    background: #1a0dab;
+    min-width: 32px;
+    height: 32px;
+    background: #2a3bbd;
     color: #fff;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 11pt;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
     flex-shrink: 0;
-    margin-top: 2px;
   }
-  .learning-body h3 { margin-bottom: 4px; }
-  .learning-body p { margin-bottom: 0; font-size: 10.5pt; }
+  .learning-body h3 { margin-bottom: 5px; }
+  .learning-body p { margin-bottom: 0; color: #444; }
 </style>
 </head>
 <body>
 <div class="doc">
 
-  <h1>Black Friday &amp; Cyber Monday 2026</h1>
-  <div class="doc-meta">SEO Ops &nbsp;·&nbsp; Dec 2026</div>
+  <!-- Header -->
+  <div class="doc-title">Black Friday &amp; Cyber Monday 2026</div>
+  <div class="doc-meta">SEO Ops &nbsp;&nbsp;·&nbsp;&nbsp; Dec 2026</div>
 
-  <!-- Stat tiles -->
+  <!-- Hero combined numbers -->
   <section>
+    <div class="section-label">Combined Results</div>
+    <div class="hero-strip">
+      <div class="hero-cell">
+        <div class="hero-num green">$31.7K</div>
+        <div class="hero-label">Total GMB</div>
+      </div>
+      <div class="hero-cell accent">
+        <div class="hero-num">262</div>
+        <div class="hero-label">Transactions</div>
+      </div>
+      <div class="hero-cell">
+        <div class="hero-num">253K</div>
+        <div class="hero-label">Impressions</div>
+      </div>
+      <div class="hero-cell accent">
+        <div class="hero-num">8.1K</div>
+        <div class="hero-label">Sessions</div>
+      </div>
+      <div class="hero-cell">
+        <div class="hero-num">~6%</div>
+        <div class="hero-label">CTR</div>
+      </div>
+      <div class="hero-cell accent">
+        <div class="hero-num">$121</div>
+        <div class="hero-label">Avg. Order</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pages delivered -->
+  <section>
+    <div class="section-label">Pages Delivered</div>
     <div class="tile-row">
-      <div class="tile"><div class="num">130</div><div class="label">pages built and curated</div></div>
+      <div class="tile"><div class="num">130</div><div class="label">pages built &amp; curated</div></div>
       <div class="tile"><div class="num">122</div><div class="label">new pages</div></div>
       <div class="tile"><div class="num">110</div><div class="label">subcategory pages</div></div>
       <div class="tile"><div class="num">20</div><div class="label">hub &amp; category pages</div></div>
     </div>
     <p><strong>Pages.</strong> For each event: 1 US hub, 4 non-US hubs, 5 category pages, and all subcategory pages. Black Friday had 64 pages total; Cyber Monday had 66.</p>
-    <p><strong>Content curation.</strong> Content was curated across all pages - covering left-hand navigation (LHN), visual navigation (VN), SEO text, and banners.</p>
-    <p><strong>Timeline.</strong> Pages went live on 26 November. Black Friday event day was 27 November; Cyber Monday event day was 30 November.</p>
+    <p><strong>Content curation.</strong> Covering left-hand navigation (LHN), visual navigation (VN), SEO text, and banners across all pages.</p>
+    <p><strong>Timeline.</strong> Pages went live 26 Nov. Black Friday event day: 27 Nov. Cyber Monday event day: 30 Nov.</p>
   </section>
 
-  <!-- Results -->
+  <!-- Results table -->
   <section>
-    <h2>Results at a Glance</h2>
+    <div class="section-label">Results by Event</div>
     <table>
       <thead>
         <tr>
           <th>Metric</th>
           <th>Black Friday</th>
           <th>Cyber Monday</th>
-          <th>Combined</th>
+          <th style="background:#eef1ff;">Combined</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>Impressions</td><td>224K</td><td>29.4K</td><td class="bold">253K</td></tr>
-        <tr><td>Sessions</td><td>7.5K</td><td>625</td><td class="bold">8.1K</td></tr>
-        <tr><td>Click-through rate (CTR)</td><td>6.5%</td><td>2.6%</td><td class="bold">~6.0%</td></tr>
-        <tr><td>Transactions</td><td>238</td><td>24</td><td class="bold">262</td></tr>
-        <tr><td>Gross Merchandise Bought (GMB)</td><td class="gmb">$29.4K</td><td class="gmb">$2.3K</td><td class="gmb">$31.7K</td></tr>
-        <tr><td>Average order value</td><td>$123.5</td><td>$96.9</td><td class="bold">$121</td></tr>
-        <tr><td>Conversion rate</td><td>~3.2%</td><td>~3.8%</td><td class="bold">~3-4%</td></tr>
+        <tr>
+          <td class="metric-label">Impressions</td>
+          <td>224K</td><td>29.4K</td>
+          <td class="col-combined">253K</td>
+        </tr>
+        <tr>
+          <td class="metric-label">Sessions</td>
+          <td>7.5K</td><td>625</td>
+          <td class="col-combined">8.1K</td>
+        </tr>
+        <tr>
+          <td class="metric-label">Click-through rate (CTR)</td>
+          <td>6.5%</td><td>2.6%</td>
+          <td class="col-combined">~6.0%</td>
+        </tr>
+        <tr>
+          <td class="metric-label">Transactions</td>
+          <td>238</td><td>24</td>
+          <td class="col-combined">262</td>
+        </tr>
+        <tr>
+          <td class="metric-label">Gross Merchandise Bought (GMB)</td>
+          <td style="color:#0d7c3d;font-weight:600;">$29.4K</td>
+          <td style="color:#0d7c3d;font-weight:600;">$2.3K</td>
+          <td class="col-combined green">$31.7K</td>
+        </tr>
+        <tr>
+          <td class="metric-label">Average order value</td>
+          <td>$123.5</td><td>$96.9</td>
+          <td class="col-combined">$121</td>
+        </tr>
+        <tr>
+          <td class="metric-label">Conversion rate</td>
+          <td>~3.2%</td><td>~3.8%</td>
+          <td class="col-combined">~3-4%</td>
+        </tr>
       </tbody>
     </table>
   </section>
 
   <!-- Charts -->
   <section>
-    <h2>Performance by Event</h2>
+    <div class="section-label">Performance by Event</div>
 
+    <!-- Black Friday -->
     <div class="chart-card">
-      <div class="chart-title">Black Friday</div>
-      <div class="chart-dates">Live 26 Nov &nbsp;·&nbsp; Event day 27 Nov</div>
-      <div class="chart-stat-row">
-        <div class="chart-stat"><div class="val">224K</div><div class="lbl">Impressions</div></div>
-        <div class="chart-stat"><div class="val">7.5K</div><div class="lbl">Sessions</div></div>
-        <div class="chart-stat"><div class="val">6.50%</div><div class="lbl">CTR</div></div>
-        <div class="chart-stat"><div class="val">238</div><div class="lbl">Transactions</div></div>
-        <div class="chart-stat gmb-stat"><div class="val">$29.4K</div><div class="lbl">GMB</div></div>
-        <div class="chart-stat"><div class="val">$123.5</div><div class="lbl">Avg. order value</div></div>
+      <div class="chart-header">
+        <div class="chart-event-name">Black Friday</div>
+        <div class="chart-dates">Live 26 Nov &nbsp;·&nbsp; Event day 27 Nov</div>
+      </div>
+      <div class="chart-kpi-row">
+        <div class="kpi"><div class="kpi-val">224K</div><div class="kpi-lbl">Impressions</div></div>
+        <div class="kpi"><div class="kpi-val">7.5K</div><div class="kpi-lbl">Sessions</div></div>
+        <div class="kpi"><div class="kpi-val">6.5%</div><div class="kpi-lbl">CTR</div></div>
+        <div class="kpi"><div class="kpi-val">238</div><div class="kpi-lbl">Transactions</div></div>
+        <div class="kpi"><div class="kpi-val green">$29.4K</div><div class="kpi-lbl">GMB</div></div>
+        <div class="kpi"><div class="kpi-val">$123.5</div><div class="kpi-lbl">Avg. Order</div></div>
       </div>
       <div class="chart-wrap"><canvas id="bfChart"></canvas></div>
       <div class="chart-note">Daily lines are reconstructed from dashboard charts and are approximate.</div>
     </div>
 
+    <!-- Cyber Monday -->
     <div class="chart-card">
-      <div class="chart-title">Cyber Monday</div>
-      <div class="chart-dates">Live 26 Nov &nbsp;·&nbsp; Event day 30 Nov</div>
-      <div class="chart-stat-row">
-        <div class="chart-stat"><div class="val">29.4K</div><div class="lbl">Impressions</div></div>
-        <div class="chart-stat"><div class="val">625</div><div class="lbl">Sessions</div></div>
-        <div class="chart-stat"><div class="val">2.60%</div><div class="lbl">CTR</div></div>
-        <div class="chart-stat"><div class="val">24</div><div class="lbl">Transactions</div></div>
-        <div class="chart-stat gmb-stat"><div class="val">$2.3K</div><div class="lbl">GMB</div></div>
-        <div class="chart-stat"><div class="val">$96.9</div><div class="lbl">Avg. order value</div></div>
+      <div class="chart-header">
+        <div class="chart-event-name">Cyber Monday</div>
+        <div class="chart-dates">Live 26 Nov &nbsp;·&nbsp; Event day 30 Nov</div>
+      </div>
+      <div class="chart-kpi-row">
+        <div class="kpi"><div class="kpi-val">29.4K</div><div class="kpi-lbl">Impressions</div></div>
+        <div class="kpi"><div class="kpi-val">625</div><div class="kpi-lbl">Sessions</div></div>
+        <div class="kpi"><div class="kpi-val">2.6%</div><div class="kpi-lbl">CTR</div></div>
+        <div class="kpi"><div class="kpi-val">24</div><div class="kpi-lbl">Transactions</div></div>
+        <div class="kpi"><div class="kpi-val green">$2.3K</div><div class="kpi-lbl">GMB</div></div>
+        <div class="kpi"><div class="kpi-val">$96.9</div><div class="kpi-lbl">Avg. Order</div></div>
       </div>
       <div class="chart-wrap"><canvas id="cmChart"></canvas></div>
       <div class="chart-note">Daily lines are reconstructed from dashboard charts and are approximate.</div>
     </div>
 
+    <!-- Combined -->
     <div class="chart-card">
-      <div class="chart-title">Black Friday + Cyber Monday Combined</div>
-      <div class="chart-dates">Both events</div>
-      <div class="chart-stat-row">
-        <div class="chart-stat"><div class="val">253K</div><div class="lbl">Impressions</div></div>
-        <div class="chart-stat"><div class="val">8.1K</div><div class="lbl">Sessions</div></div>
-        <div class="chart-stat"><div class="val">~6.0%</div><div class="lbl">CTR</div></div>
-        <div class="chart-stat"><div class="val">262</div><div class="lbl">Transactions</div></div>
-        <div class="chart-stat gmb-stat"><div class="val">$31.7K</div><div class="lbl">GMB</div></div>
-        <div class="chart-stat"><div class="val">$121</div><div class="lbl">Avg. order</div></div>
+      <div class="chart-header">
+        <div class="chart-event-name">Combined</div>
+        <div class="chart-dates">Black Friday + Cyber Monday</div>
+      </div>
+      <div class="chart-kpi-row">
+        <div class="kpi"><div class="kpi-val">253K</div><div class="kpi-lbl">Impressions</div></div>
+        <div class="kpi"><div class="kpi-val">8.1K</div><div class="kpi-lbl">Sessions</div></div>
+        <div class="kpi"><div class="kpi-val">~6%</div><div class="kpi-lbl">CTR</div></div>
+        <div class="kpi"><div class="kpi-val">262</div><div class="kpi-lbl">Transactions</div></div>
+        <div class="kpi"><div class="kpi-val green">$31.7K</div><div class="kpi-lbl">GMB</div></div>
+        <div class="kpi"><div class="kpi-val">$121</div><div class="kpi-lbl">Avg. Order</div></div>
       </div>
       <div class="chart-wrap"><canvas id="combinedChart"></canvas></div>
       <div class="chart-note">Daily lines are reconstructed from dashboard charts (both events added together) and are approximate. Combined CTR is weighted by impressions; average order value is GMB divided by transactions.</div>
@@ -287,7 +421,7 @@
 
   <!-- Learnings -->
   <section>
-    <h2>What We're Taking Forward</h2>
+    <div class="section-label">What We're Taking Forward</div>
     <div class="learning">
       <div class="learning-num">1</div>
       <div class="learning-body">
@@ -314,30 +448,24 @@
 </div>
 
 <script>
-Chart.defaults.font.family = 'Arial, sans-serif';
+Chart.defaults.font.family = "-apple-system, 'Helvetica Neue', Arial, sans-serif";
 Chart.defaults.font.size = 11;
-Chart.defaults.color = '#5f6368';
+Chart.defaults.color = '#999';
 
-const gridOpts = { color: '#e8eaed', drawBorder: false };
-const tickOpts = { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 };
+const gridOpts = { color: '#f0f2f5', drawBorder: false };
+const tickOpts = { maxRotation: 0, autoSkip: true, maxTicksLimit: 7 };
 
-const bfLabels = [
-  '28 Oct','29 Oct','30 Oct','31 Oct','01 Nov','02 Nov','03 Nov','04 Nov',
-  '05 Nov','06 Nov','07 Nov','08 Nov','09 Nov','10 Nov','11 Nov','12 Nov',
-  '13 Nov','14 Nov','15 Nov','16 Nov','17 Nov','18 Nov','19 Nov','20 Nov',
-  '21 Nov','22 Nov','23 Nov','24 Nov','25 Nov','26 Nov','27 Nov','28 Nov',
-  '29 Nov','30 Nov','01 Dec','02 Dec'
-];
-const bfSessions = [10,8,9,10,11,10,12,11,12,14,15,13,14,15,16,18,20,19,21,22,25,30,35,40,55,80,130,210,350,480,980,560,280,140,70,30];
-const bfGMB = [0.05,0.04,0.04,0.05,0.05,0.05,0.06,0.05,0.06,0.07,0.07,0.06,0.07,0.07,0.08,0.09,0.10,0.09,0.10,0.11,0.12,0.15,0.17,0.20,0.27,0.40,0.65,1.05,1.75,2.40,5.80,3.30,1.65,0.83,0.41,0.18];
+const bfLabels = ['28 Oct','30 Oct','01 Nov','03 Nov','05 Nov','08 Nov','11 Nov','14 Nov','17 Nov','20 Nov','22 Nov','23 Nov','24 Nov','25 Nov','26 Nov','27 Nov','28 Nov','29 Nov','30 Nov','01 Dec','02 Dec'];
+const bfSessions = [10,9,11,12,13,15,16,19,25,22,35,55,130,350,480,980,560,280,140,70,30];
+const bfGMB = [0.05,0.04,0.05,0.06,0.06,0.07,0.08,0.10,0.12,0.11,0.17,0.27,0.65,1.75,2.40,5.80,3.30,1.65,0.83,0.41,0.18];
 
-const cmLabels = ['16 Nov','17 Nov','18 Nov','19 Nov','20 Nov','21 Nov','22 Nov','23 Nov','24 Nov','25 Nov','26 Nov','27 Nov','28 Nov','29 Nov','30 Nov','01 Dec','02 Dec','03 Dec','04 Dec'];
-const cmSessions = [5,5,5,6,6,7,8,9,12,18,25,35,50,110,290,80,30,15,8];
-const cmGMB = [0.02,0.02,0.02,0.02,0.03,0.03,0.04,0.04,0.06,0.09,0.12,0.17,0.24,0.53,0.98,0.27,0.10,0.05,0.03];
+const cmLabels = ['16 Nov','18 Nov','20 Nov','22 Nov','24 Nov','25 Nov','26 Nov','27 Nov','28 Nov','29 Nov','30 Nov','01 Dec','02 Dec','04 Dec'];
+const cmSessions = [5,5,6,8,12,18,25,35,50,110,290,80,30,8];
+const cmGMB = [0.02,0.02,0.03,0.04,0.06,0.09,0.12,0.17,0.24,0.53,0.98,0.27,0.10,0.03];
 
-const combinedLabels = ['28 Oct','01 Nov','05 Nov','10 Nov','15 Nov','20 Nov','22 Nov','24 Nov','25 Nov','26 Nov','27 Nov','28 Nov','29 Nov','30 Nov','01 Dec','02 Dec','03 Dec','04 Dec'];
-const combinedSessions = [10,11,12,15,20,28,36,62,73,105,980,610,330,250,110,38,20,10];
-const combinedGMB = [0.05,0.05,0.06,0.07,0.09,0.13,0.17,0.26,0.36,2.52,5.80,3.54,1.89,1.36,0.68,0.28,0.15,0.08];
+const combinedLabels = ['28 Oct','01 Nov','05 Nov','10 Nov','15 Nov','20 Nov','22 Nov','24 Nov','25 Nov','26 Nov','27 Nov','28 Nov','29 Nov','30 Nov','01 Dec','02 Dec','04 Dec'];
+const combinedSessions = [10,11,12,15,20,28,36,62,73,105,980,610,330,250,110,38,10];
+const combinedGMB = [0.05,0.05,0.06,0.07,0.09,0.13,0.17,0.26,0.36,2.52,5.80,3.54,1.89,1.36,0.68,0.28,0.08];
 
 function makeChart(id, labels, sessions, gmb) {
   const ctx = document.getElementById(id).getContext('2d');
@@ -349,22 +477,22 @@ function makeChart(id, labels, sessions, gmb) {
         {
           label: 'Sessions',
           data: sessions,
-          borderColor: '#5f6368',
-          backgroundColor: 'rgba(95,99,104,0.08)',
-          borderWidth: 1.5,
+          borderColor: '#2a3bbd',
+          backgroundColor: 'rgba(42,59,189,0.07)',
+          borderWidth: 2,
           pointRadius: 0,
-          tension: 0.3,
+          tension: 0.35,
           fill: true,
           yAxisID: 'ySessions'
         },
         {
           label: 'GMB ($K)',
           data: gmb,
-          borderColor: '#1a0dab',
+          borderColor: '#0d7c3d',
           backgroundColor: 'transparent',
-          borderWidth: 1.5,
+          borderWidth: 2,
           pointRadius: 0,
-          tension: 0.3,
+          tension: 0.35,
           fill: false,
           yAxisID: 'yGMB'
         }
@@ -375,28 +503,38 @@ function makeChart(id, labels, sessions, gmb) {
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16, font: { size: 10 } } },
+        legend: {
+          position: 'bottom',
+          labels: { boxWidth: 10, padding: 18, font: { size: 11 }, color: '#666' }
+        },
         tooltip: {
+          backgroundColor: '#fff',
+          titleColor: '#111',
+          bodyColor: '#444',
+          borderColor: '#e0e7ff',
+          borderWidth: 1,
+          padding: 10,
           callbacks: {
             label: function(ctx) {
-              if (ctx.dataset.label === 'GMB ($K)') return ' GMB: $' + ctx.parsed.y.toFixed(2) + 'K';
-              return ' Sessions: ' + ctx.parsed.y;
+              if (ctx.dataset.label === 'GMB ($K)') return '  GMB: $' + ctx.parsed.y.toFixed(2) + 'K';
+              return '  Sessions: ' + ctx.parsed.y;
             }
           }
         }
       },
       scales: {
-        x: { grid: gridOpts, ticks: tickOpts },
+        x: { grid: gridOpts, ticks: { ...tickOpts, color: '#bbb' }, border: { display: false } },
         ySessions: {
-          type: 'linear', position: 'left', grid: gridOpts,
-          title: { display: true, text: 'Sessions', font: { size: 10 } },
-          ticks: { maxTicksLimit: 5 }
+          type: 'linear', position: 'left',
+          grid: gridOpts,
+          border: { display: false },
+          ticks: { maxTicksLimit: 4, color: '#2a3bbd' }
         },
         yGMB: {
           type: 'linear', position: 'right',
           grid: { drawOnChartArea: false },
-          title: { display: true, text: 'GMB ($K)', font: { size: 10 }, color: '#1a0dab' },
-          ticks: { maxTicksLimit: 5, callback: v => '$' + v + 'K' }
+          border: { display: false },
+          ticks: { maxTicksLimit: 4, color: '#0d7c3d', callback: v => '$' + v + 'K' }
         }
       }
     }
