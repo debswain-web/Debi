@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Meta Description Evaluation - Human Judgment Results</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    background: #f0f2f5;
+    color: #111;
+    padding: 48px 24px;
+  }
+
+  .doc {
+    background: #fff;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 64px 72px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  }
+
+  .doc-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .doc-meta {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f0f2f5;
+    letter-spacing: 0.3px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 16px;
+  }
+  section { margin-bottom: 48px; }
+
+  h2 { font-size: 18px; font-weight: 700; color: #111; margin-bottom: 14px; }
+  h3 { font-size: 14px; font-weight: 700; color: #111; margin-bottom: 4px; }
+  p { font-size: 14px; line-height: 1.65; color: #333; margin-bottom: 10px; }
+
+  /* Hero strip */
+  .hero-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: #f0f2f5;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .hero-cell {
+    background: #f7f9ff;
+    padding: 26px 20px;
+    text-align: center;
+  }
+  .hero-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: #111;
+    letter-spacing: -0.5px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .hero-num.green { color: #0d7c3d; }
+  .hero-num.amber { color: #b45309; }
+  .hero-num.blue  { color: #2a3bbd; }
+  .hero-label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+  }
+
+  /* Dimension score bar cards */
+  .dim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .dim-card {
+    background: #f7f9ff;
+    border: 1.5px solid #e0e7ff;
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .dim-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .dim-score-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .dim-score-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: #111;
+    min-width: 44px;
+  }
+  .dim-score-num.green { color: #0d7c3d; }
+  .dim-score-num.amber { color: #b45309; }
+  .dim-bar-wrap {
+    flex: 1;
+    background: #e8ecf8;
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .dim-bar {
+    height: 100%;
+    border-radius: 4px;
+    background: #2a3bbd;
+  }
+  .dim-bar.green { background: #0d7c3d; }
+  .dim-bar.amber { background: #d97706; }
+  .dim-outof {
+    font-size: 11px;
+    color: #aaa;
+    min-width: 28px;
+    text-align: right;
+  }
+
+  /* Chart cards */
+  .chart-card {
+    border: 1.5px solid #eef0f3;
+    border-radius: 8px;
+    padding: 28px 24px 20px;
+    margin-bottom: 24px;
+  }
+  .chart-wrap { position: relative; height: 220px; }
+
+  /* Issue tiles */
+  .issue-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .issue-tile {
+    background: #fff8f0;
+    border: 1.5px solid #fde8c0;
+    border-radius: 8px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .issue-tile .pct {
+    font-size: 22px;
+    font-weight: 800;
+    color: #b45309;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .issue-tile .lbl {
+    font-size: 11px;
+    color: #666;
+    line-height: 1.4;
+  }
+
+  /* Reviewer table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  thead th {
+    background: #f7f9ff;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 2px solid #e0e7ff;
+    text-align: left;
+  }
+  thead th:not(:first-child) { text-align: right; }
+  td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f0f2f5;
+    color: #222;
+  }
+  td:not(:first-child) { text-align: right; }
+  tr:last-child td { border-bottom: none; }
+  .td-green { color: #0d7c3d; font-weight: 700; }
+  .td-amber { color: #b45309; font-weight: 700; }
+  .td-red   { color: #c0392b; font-weight: 700; }
+
+  /* Score badge */
+  .score-badge {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .badge-5 { background: #0d7c3d; }
+  .badge-4 { background: #2a3bbd; }
+  .badge-3 { background: #d97706; }
+  .badge-2 { background: #c0392b; }
+  .badge-1 { background: #7c3d0d; }
+
+  /* Findings */
+  .finding {
+    display: flex;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid #f0f2f5;
+    align-items: flex-start;
+  }
+  .finding:last-child { border-bottom: none; }
+  .finding-icon {
+    min-width: 32px;
+    height: 32px;
+    background: #2a3bbd;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .finding-icon.amber { background: #d97706; }
+  .finding-icon.green { background: #0d7c3d; }
+  .finding-body h3 { margin-bottom: 4px; }
+  .finding-body p { margin-bottom: 0; color: #444; }
+
+  .note-text {
+    font-size: 12px;
+    color: #aaa;
+    font-style: italic;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- Header -->
+  <div class="doc-title">AI Meta Description — Human Judgment Evaluation</div>
+  <div class="doc-meta">AEO/SEO Ops &nbsp;&nbsp;·&nbsp;&nbsp; Dec 2026 &nbsp;&nbsp;·&nbsp;&nbsp; 394 items · 6 reviewers</div>
+
+  <!-- Hero metrics -->
+  <section>
+    <div class="section-label">Summary Metrics</div>
+    <div class="hero-strip">
+      <div class="hero-cell">
+        <div class="hero-num blue">3.53</div>
+        <div class="hero-label">Avg Overall Score</div>
+      </div>
+      <div class="hero-cell">
+        <div class="hero-num">394</div>
+        <div class="hero-label">Items Evaluated</div>
+      </div>
+      <div class="hero-cell">
+        <div class="hero-num green">57%</div>
+        <div class="hero-label">Scored 4–5 (Good)</div>
+      </div>
+      <div class="hero-cell">
+        <div class="hero-num amber">19%</div>
+        <div class="hero-label">Hallucination Rate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Score breakdown -->
+  <section>
+    <div class="section-label">Score Distribution</div>
+    <div class="chart-card">
+      <div class="chart-wrap"><canvas id="scoreDistChart"></canvas></div>
+    </div>
+    <p style="font-size:13px; color:#666;">
+      <span class="score-badge badge-5">5</span>&nbsp;Excellent &nbsp;
+      <span class="score-badge badge-4">4</span>&nbsp;Good &nbsp;
+      <span class="score-badge badge-3">3</span>&nbsp;Acceptable &nbsp;
+      <span class="score-badge badge-2">2</span>&nbsp;Poor &nbsp;
+      <span class="score-badge badge-1">1</span>&nbsp;Fail
+    </p>
+  </section>
+
+  <!-- Dimension scores -->
+  <section>
+    <div class="section-label">Performance by Dimension</div>
+    <div class="dim-grid">
+
+      <div class="dim-card">
+        <div class="dim-name">Marketing Fluff Suppression</div>
+        <div class="dim-score-row">
+          <div class="dim-score-num green">4.81</div>
+          <div class="dim-bar-wrap"><div class="dim-bar green" style="width:96.2%"></div></div>
+          <div class="dim-outof">/ 5</div>
+        </div>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-name">Flow &amp; Grammar</div>
+        <div class="dim-score-row">
+          <div class="dim-score-num green">4.34</div>
+          <div class="dim-bar-wrap"><div class="dim-bar green" style="width:86.8%"></div></div>
+          <div class="dim-outof">/ 5</div>
+        </div>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-name">QA Alignment</div>
+        <div class="dim-score-row">
+          <div class="dim-score-num amber">3.66</div>
+          <div class="dim-bar-wrap"><div class="dim-bar amber" style="width:73.2%"></div></div>
+          <div class="dim-outof">/ 5</div>
+        </div>
+      </div>
+
+      <div class="dim-card">
+        <div class="dim-name">Factual Accuracy &amp; Coverage</div>
+        <div class="dim-score-row">
+          <div class="dim-score-num amber">3.54</div>
+          <div class="dim-bar-wrap"><div class="dim-bar amber" style="width:70.8%"></div></div>
+          <div class="dim-outof">/ 5</div>
+        </div>
+      </div>
+
+    </div>
+    <p class="note-text">Scores from 394 items reviewed by named reviewers. Marketing Fluff Suppression and Flow &amp; Grammar reflect strong model performance; Factual Accuracy is the primary improvement area.</p>
+  </section>
+
+  <!-- Reviewer breakdown -->
+  <section>
+    <div class="section-label">Results by Reviewer</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Reviewer</th>
+          <th>Items</th>
+          <th>Overall Avg</th>
+          <th>Factual Acc.</th>
+          <th>Flow &amp; Grammar</th>
+          <th>Hallucinations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Nedko</td>
+          <td>80</td>
+          <td><strong>3.60</strong></td>
+          <td>3.64</td>
+          <td class="td-green">4.70</td>
+          <td class="td-amber">18%</td>
+        </tr>
+        <tr>
+          <td>Bozhana</td>
+          <td>78</td>
+          <td><strong>3.56</strong></td>
+          <td>3.46</td>
+          <td>3.87</td>
+          <td class="td-amber">22%</td>
+        </tr>
+        <tr>
+          <td>Simona</td>
+          <td>82</td>
+          <td><strong>3.54</strong></td>
+          <td>3.59</td>
+          <td class="td-green">4.46</td>
+          <td class="td-amber">13%</td>
+        </tr>
+        <tr>
+          <td>Monika</td>
+          <td>40</td>
+          <td class="td-green"><strong>4.10</strong></td>
+          <td class="td-green">4.15</td>
+          <td>4.00</td>
+          <td class="td-amber">18%</td>
+        </tr>
+        <tr>
+          <td>Vyara</td>
+          <td>53</td>
+          <td><strong>3.28</strong></td>
+          <td>3.28</td>
+          <td>4.34</td>
+          <td>6%</td>
+        </tr>
+        <tr>
+          <td>Zhulian</td>
+          <td>61</td>
+          <td><strong>3.25</strong></td>
+          <td>3.25</td>
+          <td class="td-green">4.51</td>
+          <td class="td-red">38%</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note-text">Sorted by item count. Hallucination flagging varies significantly across reviewers (6%–38%), suggesting a calibration opportunity.</p>
+  </section>
+
+  <!-- Dimension radar chart -->
+  <section>
+    <div class="section-label">Score Comparison by Reviewer</div>
+    <div class="chart-card">
+      <div class="chart-wrap" style="height:260px"><canvas id="reviewerChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- Top issues -->
+  <section>
+    <div class="section-label">Top Issues Flagged in Hygiene Notes</div>
+    <div class="issue-grid">
+      <div class="issue-tile"><div class="pct">16%</div><div class="lbl">Color / Size / Material gap</div></div>
+      <div class="issue-tile"><div class="pct">13%</div><div class="lbl">Repetition or redundancy</div></div>
+      <div class="issue-tile"><div class="pct">12%</div><div class="lbl">Brand inconsistency</div></div>
+      <div class="issue-tile"><div class="pct">11%</div><div class="lbl">Missing item condition</div></div>
+      <div class="issue-tile"><div class="pct">8%</div><div class="lbl">Grammar or flow issue</div></div>
+      <div class="issue-tile"><div class="pct">5%</div><div class="lbl">Incorrect details</div></div>
+      <div class="issue-tile"><div class="pct">4%</div><div class="lbl">Title mismatch</div></div>
+      <div class="issue-tile"><div class="pct">4%</div><div class="lbl">Marketing fluff present</div></div>
+    </div>
+    <p class="note-text">Based on 394 items with hygiene notes from named reviewers. Percentages reflect share of annotated items mentioning each issue type.</p>
+  </section>
+
+  <!-- Key findings + recommendations -->
+  <section>
+    <div class="section-label">Key Findings &amp; Recommendations</div>
+
+    <div class="finding">
+      <div class="finding-icon green">1</div>
+      <div class="finding-body">
+        <h3>Model writes well — fluff and grammar are strong</h3>
+        <p>Marketing Fluff Suppression scored 4.81/5 and Flow &amp; Grammar scored 4.34/5. The model reliably produces clean, professional descriptions without promotional padding. This baseline quality is a solid foundation to build on.</p>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-icon amber">2</div>
+      <div class="finding-body">
+        <h3>Factual accuracy and coverage is the core gap (3.54/5)</h3>
+        <p>The weakest dimension. The most common hygiene flags are color/size/material gaps (16%), repetition (13%), and brand inconsistency (12%). These point to the model not fully utilizing structured item specifics during generation — a prompt engineering or input pipeline fix.</p>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-icon amber">3</div>
+      <div class="finding-body">
+        <h3>Hallucination rate of 19% requires attention</h3>
+        <p>75 of 394 items were flagged as containing hallucinations. At scale, this means roughly 1 in 5 descriptions could contain invented or inaccurate information. Recommended next step: a targeted analysis of hallucinated items to identify common triggers (category, data sparsity, item type).</p>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-icon amber">4</div>
+      <div class="finding-body">
+        <h3>Reviewer calibration needed — especially on hallucination flagging</h3>
+        <p>Hallucination flag rates ranged from 6% (Vyara) to 38% (Zhulian) across reviewers looking at similar item types. Overall scores also varied — Monika averaged 4.10 vs. Zhulian at 3.25. A calibration session using shared example items and scoring guidelines would improve consistency before the next evaluation round.</p>
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-icon">5</div>
+      <div class="finding-body">
+        <h3>57% of descriptions scored 4–5: a usable baseline, not yet production-ready</h3>
+        <p>Just over half of evaluated descriptions are good to excellent quality. With targeted improvements to factual coverage (item condition, color, size, material) and hallucination reduction, the model could realistically reach 70–75% at score 4–5 in the next evaluation cycle.</p>
+      </div>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+Chart.defaults.font.family = "-apple-system, 'Helvetica Neue', Arial, sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#999';
+
+// Score distribution chart
+(function() {
+  const ctx = document.getElementById('scoreDistChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Score 1', 'Score 2', 'Score 3', 'Score 4', 'Score 5'],
+      datasets: [{
+        data: [3, 48, 119, 184, 40],
+        backgroundColor: ['#c0392b','#e67e22','#d97706','#2a3bbd','#0d7c3d'],
+        borderRadius: 4,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#fff',
+          titleColor: '#111',
+          bodyColor: '#444',
+          borderColor: '#e0e7ff',
+          borderWidth: 1,
+          padding: 10,
+          callbacks: {
+            label: function(ctx) {
+              const total = 394;
+              const pct = (ctx.parsed.y / total * 100).toFixed(1);
+              return `  ${ctx.parsed.y} items (${pct}%)`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { display: false },
+          ticks: { color: '#888' }
+        },
+        y: {
+          grid: { color: '#f0f2f5', drawBorder: false },
+          border: { display: false },
+          ticks: { maxTicksLimit: 5, color: '#bbb' },
+          title: { display: true, text: 'Number of items', color: '#bbb', font: { size: 10 } }
+        }
+      }
+    }
+  });
+})();
+
+// Reviewer comparison chart
+(function() {
+  const ctx = document.getElementById('reviewerChart').getContext('2d');
+  const reviewers = ['Nedko', 'Bozhana', 'Simona', 'Monika', 'Vyara', 'Zhulian'];
+  const overallScores  = [3.60, 3.56, 3.54, 4.10, 3.28, 3.25];
+  const factualScores  = [3.64, 3.46, 3.59, 4.15, 3.28, 3.25];
+  const flowScores     = [4.70, 3.87, 4.46, 4.00, 4.34, 4.51];
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: reviewers,
+      datasets: [
+        {
+          label: 'Overall',
+          data: overallScores,
+          backgroundColor: 'rgba(42,59,189,0.80)',
+          borderRadius: 3,
+          borderSkipped: false,
+        },
+        {
+          label: 'Factual Accuracy',
+          data: factualScores,
+          backgroundColor: 'rgba(185,76,30,0.75)',
+          borderRadius: 3,
+          borderSkipped: false,
+        },
+        {
+          label: 'Flow & Grammar',
+          data: flowScores,
+          backgroundColor: 'rgba(13,124,61,0.75)',
+          borderRadius: 3,
+          borderSkipped: false,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { boxWidth: 10, padding: 18, font: { size: 11 }, color: '#666' }
+        },
+        tooltip: {
+          backgroundColor: '#fff',
+          titleColor: '#111',
+          bodyColor: '#444',
+          borderColor: '#e0e7ff',
+          borderWidth: 1,
+          padding: 10,
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { display: false },
+          ticks: { color: '#777' }
+        },
+        y: {
+          min: 0,
+          max: 5,
+          grid: { color: '#f0f2f5', drawBorder: false },
+          border: { display: false },
+          ticks: { maxTicksLimit: 6, color: '#bbb' },
+          title: { display: true, text: 'Score (out of 5)', color: '#bbb', font: { size: 10 } }
+        }
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
